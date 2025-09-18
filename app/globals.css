@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Restored original cosmic color palette */
+  --bg-primary: #0f0f23; /* Deep cosmic blue */
+  --card-bg: rgba(22, 27, 34, 0.7); /* Glass effect */
+  --primary: #3a0ca3; /* Deep purple - restored original */
+  --secondary: #4361ee; /* Bright blue */
+  --accent: #4cc9f0; /* Sky blue */
+  --accent-secondary: #7209b7; /* Purple accent */
+  --text-primary: #e2e8f0; /* Light text */
+  --text-secondary: #a0aec0; /* Gray-blue */
+
+  --background: #f5f5f5;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --muted: #e8e8e8;
+  --muted-foreground: #6b7280;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5e7eb;
+  --input: #ffffff;
+  --ring: rgba(58, 12, 163, 0.3);
+  --chart-1: #3a0ca3; /* Restored original primary color */
+  --chart-2: #4361ee;
+  --chart-3: #4cc9f0;
+  --chart-4: #7209b7;
+  --chart-5: #560bad;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #3a0ca3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4361ee;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: rgba(58, 12, 163, 0.3);
+}
+
+.dark {
+  /* Updated dark mode to use original primary color */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+  --card: var(--card-bg);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-primary);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--primary); /* Deep purple */
+  --primary-foreground: #ffffff;
+  --secondary: var(--secondary); /* Bright blue */
+  --secondary-foreground: var(--bg-primary);
+  --muted: rgba(22, 27, 34, 0.5);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent); /* Sky blue */
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: var(--text-primary);
+  --border: rgba(58, 12, 163, 0.2); /* Updated border to use original primary */
+  --input: var(--card-bg);
+  --ring: rgba(58, 12, 163, 0.3);
+  --sidebar: var(--card-bg);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--bg-primary);
+  --sidebar-border: rgba(58, 12, 163, 0.2);
+  --sidebar-ring: rgba(58, 12, 163, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Prevent page shift when modal opens by preserving scrollbar space */
+  body[data-scroll-locked] {
+    overflow: hidden !important;
+    padding-right: var(--scrollbar-width, 0px) !important;
+  }
+
+  /* Calculate scrollbar width dynamically */
+  html {
+    --scrollbar-width: calc(100vw - 100%);
+  }
+
+  /* Ensure modal content doesn't shift */
+  [data-radix-portal] {
+    --scrollbar-width: 0px;
+  }
+}
+
+/* Updated gradients to use cosmic theme palette */
+@layer utilities {
+  .gradient-primary {
+    /* Updated gradient to use original colors */
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent-secondary) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+  }
+
+  .gradient-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(58, 12, 163, 0.2); /* Updated to original primary */
+  }
+
+  .shadow-space {
+    box-shadow: 0 8px 32px rgba(58, 12, 163, 0.15); /* Updated shadow color */
+  }
+
+  .shadow-card-modern {
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .glassmorphic {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(58, 12, 163, 0.2);
+  }
+
+  /* Elevated panels for dark dashboard - subtle glow */
+  .panel-elevated {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(76, 201, 240, 0.18);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease, background 200ms ease;
+  }
+  .panel-elevated:hover {
+    border-color: rgba(124, 221, 255, 0.55);
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+    box-shadow:
+      0 16px 42px rgba(0,0,0,0.48),
+      0 0 22px rgba(124, 221, 255, 0.38),
+      0 0 8px rgba(67, 97, 238, 0.28),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  /* Added cosmic effects */
+  .cosmic-glow {
+    text-shadow: 0 0 15px rgba(58, 12, 163, 0.5); /* Updated glow color */
+  }
+
+  .cosmic-bg {
+    background: var(--bg-primary);
+    background-image: radial-gradient(circle at 20% 80%, rgba(58, 12, 163, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(114, 9, 183, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(76, 201, 240, 0.05) 0%, transparent 50%);
+  }
+
+  .stars-pattern {
+    background-image: radial-gradient(2px 2px at 20px 30px, rgba(58, 12, 163, 0.3), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(76, 201, 240, 0.2), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(114, 9, 183, 0.3), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(58, 12, 163, 0.2), transparent);
+    background-repeat: repeat;
+    background-size: 150px 100px;
+  }
+
+  /* Pulsing glow used by sidebar logo */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(67, 97, 238, 0.35), 0 0 20px rgba(76, 201, 240, 0.25);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 24px rgba(67, 97, 238, 0.6), 0 0 36px rgba(114, 9, 183, 0.45);
+      transform: scale(1.04);
+    }
+  }
+  .pulse-glow {
+    animation: pulseGlow 2.2s ease-in-out infinite;
+  }
+}
+
+/* Additional modal improvements */
+@layer components {
+  /* Smooth modal animations */
+  [data-state="open"][data-slot="dialog-content"] {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-state="closed"][data-slot="dialog-content"] {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Improved overlay backdrop */
+  [data-slot="dialog-overlay"] {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+}
